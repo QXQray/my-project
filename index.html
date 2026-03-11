@@ -54,13 +54,24 @@
 
         </div>
 
+        <audio id="pop-audio" src="pops/pop1.mp3" preload="auto"></audio>
+
         <script>
             let count = 0 ;
             let catImg = document.getElementById('p');
+            const popAudio = document.getElementById('pop-audio');
             function addCount(){
                 count++;
                 catImg.innerHTML = count;
                 catImg.id = 'op';
+                if (popAudio) {
+                    try {
+                        popAudio.currentTime = 0;
+                        popAudio.play();
+                    } catch (e) {
+                        // ignore playback errors
+                    }
+                }
             }
             let close = ()=> {
                 catImg.id = 'p';
